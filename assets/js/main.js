@@ -439,10 +439,15 @@
 
       if (submit) { submit.classList.add("is-loading"); submit.disabled = true; }
 
+      // A request that never answers must not leave the button spinning forever.
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
       fetch(SITE.leadEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
       })
         .then(function (res) { return res.json().catch(function () { return {}; }); })
         .then(function (json) {
@@ -452,6 +457,7 @@
         })
         .catch(showFallback)
         .then(function () {
+          if (timer) clearTimeout(timer);
           if (submit) { submit.classList.remove("is-loading"); submit.disabled = false; }
         });
 
