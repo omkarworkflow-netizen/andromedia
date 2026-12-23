@@ -1,0 +1,5 @@
+# Demo preview. This file keeps the site out of search engines.
+# Delete this file (and the noindex meta tags in index.html) before launch.
+
+User-agent: *
+Disallow: /

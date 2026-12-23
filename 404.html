@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Page not found</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#05070C;--bone:#F6F8FC;--ember:#2E6BFF;--line:rgba(246,248,252,.14)}
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;background:var(--ink);color:var(--bone);
+    font-family:"Inter",-apple-system,sans-serif;
+    display:grid;place-items:center;padding:32px;
+  }
+  .wrap{max-width:560px}
+  .mono{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(246,248,252,.42);margin:0 0 22px;
+  }
+  h1{
+    font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+    font-size:clamp(2.6rem,7vw,4.4rem);line-height:.98;letter-spacing:-.02em;margin:0 0 18px;
+  }
+  h1 em{font-style:italic;color:var(--ember)}
+  p{color:rgba(246,248,252,.66);line-height:1.7;margin:0 0 28px;max-width:42ch}
+  a{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:999px;
+    background:var(--bone);color:var(--ink);text-decoration:none;
+    font-size:.92rem;font-weight:500;border:1px solid var(--bone);
+    transition:background .3s,color .3s;
+  }
+  a:hover{background:var(--ember);border-color:var(--ember)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="mono">404 / Not found</p>
+    <h1>This page took<br>a <em>wrong turn</em>.</h1>
+    <p>The link is broken or the page moved. The rest of the site is still where you left it.</p>
+    <a id="home" href="/">Back to the site</a>
+  </div>
+  <script>
+    // GitHub Pages serves this file for any missing path, so build the
+    // project root from the first URL segment instead of hardcoding a repo name.
+    (function () {
+      var seg = location.pathname.split("/").filter(Boolean);
+      var root = location.origin + (seg.length ? "/" + seg[0] + "/" : "/");
+      document.getElementById("home").setAttribute("href", root);
+    })();
+  </script>
+</body>
+</html>
